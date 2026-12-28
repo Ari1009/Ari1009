@@ -6,6 +6,7 @@ The contribution city, the open-source names and the latest projects come from G
 Text is drawn as shapes, because GitHub does not load fonts inside pictures.
 """
 
+import base64
 import json
 import math
 import os
@@ -129,8 +130,8 @@ STYLE = """<style>
 </style>"""
 
 
-def save(name, w, h, body, title):
-    (HERE / f"{name}.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="{escape(title, quote=True)}"><title>{escape(title)}</title>{STYLE}{body}</svg>\n')
+def save(name, w, h, body, title, style=""):
+    (HERE / f"{name}.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="{escape(title, quote=True)}"><title>{escape(title)}</title>{STYLE}{style}{body}</svg>\n')
 
 
 def windows(x, y, w, h, rnd, lit=0.3):
@@ -289,6 +290,85 @@ def building(repos):
     return [r[0] for r in rows]
 
 
+def pixels(name, x, y, w, h, extra=""):
+    data = base64.b64encode((HERE / "game" / f"{name}.png").read_bytes()).decode()
+    return f'<image x="{x}" y="{y}" width="{w}" height="{h}" preserveAspectRatio="none" style="image-rendering:pixelated" href="data:image/png;base64,{data}" {extra}/>'
+
+
+# Ten seconds: I run in, my car pulls up, I hop in and drive off.
+RIDE = """<style>
+.me{animation:me 10s linear infinite}.hop{animation:hop 10s linear infinite}.legs{animation:legs .6s steps(8) infinite}
+.running{animation:sprint 10s steps(1) infinite}.standing{animation:standing 10s steps(1) infinite}.jumping{animation:jumping 10s steps(1) infinite}
+.car{animation:car 10s infinite}.wheels{animation:wheels .16s steps(2) infinite}.dip{animation:dip 10s linear infinite}
+.empty{animation:empty 10s steps(1) infinite}.driver{animation:driver 10s steps(1) infinite}.parked{animation:parked 10s steps(1) infinite}.rolling{animation:rolling 10s steps(1) infinite}
+@keyframes me{0%{transform:translateX(-400px)}32%,44%{transform:translateX(0)}52%,100%{transform:translateX(98px)}}
+@keyframes hop{0%,44%{transform:translateY(0)}46%{transform:translateY(-34px)}48%{transform:translateY(-50px)}50%{transform:translateY(-38px)}52%,100%{transform:translateY(-8px)}}
+@keyframes legs{to{transform:translateX(-576px)}}
+@keyframes sprint{0%{opacity:1}32%,100%{opacity:0}}
+@keyframes standing{0%{opacity:0}32%{opacity:1}44%,100%{opacity:0}}
+@keyframes jumping{0%{opacity:0}44%{opacity:1}52%,100%{opacity:0}}
+@keyframes car{0%,20%{transform:translateX(-640px);animation-timing-function:cubic-bezier(.1,.7,.3,1)}40%,57%{transform:translateX(0);animation-timing-function:cubic-bezier(.6,0,.9,.5)}76%,100%{transform:translateX(760px)}}
+@keyframes wheels{to{transform:translateX(-432px)}}
+@keyframes dip{0%,51%{transform:translateY(0)}53%{transform:translateY(4px)}55%,100%{transform:translateY(0)}}
+@keyframes empty{0%{opacity:1}52%,100%{opacity:0}}
+@keyframes driver{0%{opacity:0}52%,100%{opacity:1}}
+@keyframes parked{0%{opacity:0}40%{opacity:1}57%,100%{opacity:0}}
+@keyframes rolling{0%{opacity:1}40%{opacity:0}57%,100%{opacity:1}}
+</style>"""
+
+
+def play():
+    h, ground, rnd = 270, 226, random.Random(12)
+    b = f'<rect width="900" height="{h}" fill="{RED}"/>' + poly(burst(690, 60, 620, 16, 8, 0.1), DARK, "opacity='.7'") + dots(0, 0, 420, ground, DARK)
+    x = -10
+    while x < 900:
+        w, t = rnd.randint(44, 84), rnd.randint(46, 128)
+        b += f'<rect x="{x}" y="{ground - t}" width="{w + 1}" height="{t}" fill="#5c0008"/>'
+        for a in range(int((w - 14) // 14)):
+            for c in range(int((t - 40) // 17)):
+                if rnd.random() < 0.3:
+                    b += f'<rect x="{x + 10 + a * 14}" y="{ground - t + 11 + c * 17}" width="6" height="9" fill="{RED}"/>'
+        x += w
+    b += f'<rect y="{ground}" width="900" height="{h - ground}" fill="{BLACK}"/><rect y="{ground}" width="900" height="4" fill="{WHITE}"/>'
+    b += "".join(poly([(x, ground + 22), (x + 44, ground + 22), (x + 40, ground + 27), (x - 4, ground + 27)], WHITE) for x in range(18, 900, 88))
+    # The button sits behind the action, like a billboard.
+    b += f'<path stroke="{BLACK}" stroke-width="9" d="M664 110V{ground}M836 104V{ground}"/>' + poly([(606, 32), (886, 22), (880, 122), (614, 128)], BLACK) + poly([(614, 40), (878, 31), (873, 114), (621, 120)], WHITE)
+    b += f'<g transform="rotate(-1.6 746 78)">{text("PLAY THE GAME", 746, 82, 41, BLACK, "Anton", "middle")}{text("my story as a side-scroller", 746, 108, 22, RED, "BodyI", "middle")}</g>'
+    # Without animation this shows me standing next to the car.
+    top = ground - 86
+    man = f'<g class="me"><g class="hop"><g class="running" opacity="0"><clipPath id="one"><rect x="292" y="{top}" width="72" height="90"/></clipPath><g clip-path="url(#one)"><g class="legs">{pixels("run", 292, top, 576, 90)}</g></g></g>'
+    man += f'<g class="standing"><clipPath id="still"><rect x="292" y="{top}" width="72" height="90"/></clipPath><g clip-path="url(#still)">{pixels("idle", 292, top, 144, 90)}</g></g><g class="jumping" opacity="0">{pixels("jump", 292, top, 72, 90)}</g></g></g>'
+    cy = ground - 68
+    b += man + f'<clipPath id="cab"><rect x="372" y="{cy - 10}" width="216" height="100"/></clipPath>'
+    b += '<g class="car"><g class="dip"><g clip-path="url(#cab)">'
+    for who, name, extra in (("empty", "car", ""), ("driver", "drive", ' opacity="0"')):
+        b += f'<g class="{who}"{extra}><g class="parked">{pixels(name, 372, cy, 432, 78)}</g><g class="rolling" opacity="0"><g class="wheels">{pixels(name, 372, cy, 432, 78)}</g></g></g>'
+    b += "</g></g></g>"
+    save("play", 900, h, b, "Play the game: my story as a side-scroller", RIDE)
+
+
+def currently():
+    """What I listen to and play, from now.json."""
+    now = json.loads((HERE / "now.json").read_text())
+    spin = "<style>.disc{transform-box:fill-box;transform-origin:center;animation:spin 4s linear infinite}.bar{transform-box:fill-box;transform-origin:bottom;animation:bar .9s ease-in-out infinite alternate}@keyframes bar{from{transform:scaleY(.2)}}</style>"
+    for file, label, seed in (("song", "NOW PLAYING", 5), ("game", "GAME", 8)):
+        title, by = now[file]["title"], now[file]["by"]
+        b = poly([(10, 12), (428, 6), (432, 196), (4, 204)], RED) + poly([(4, 6), (422, 2), (425, 188), (2, 195)], WHITE) + poly([(11, 13), (416, 9), (418, 181), (9, 187)], BLACK)
+        b += f'<clipPath id="k"><polygon points="11,13 416,9 418,181 9,187"/></clipPath><g clip-path="url(#k)">{poly(burst(84, 98, 118, 13, seed), RED)}</g>'
+        if file == "song":
+            b += f'<g class="disc"><circle cx="84" cy="98" r="60" fill="{BLACK}" stroke="{WHITE}" stroke-width="4"/>' + "".join(f'<circle cx="84" cy="98" r="{q}" fill="none" stroke="#4a4a4a" stroke-width="1.6"/>' for q in (50, 42, 34)) + f'<path fill="none" stroke="{GREY}" stroke-width="3" d="M84 52A46 46 0 0 1 124 75M84 144A46 46 0 0 1 44 121"/><circle cx="84" cy="98" r="23" fill="{RED}"/>{poly(star(84, 98, 15), WHITE)}</g>'
+            for i in range(17):
+                b += f'<rect class="bar" x="{182 + i * 13}" y="146" width="8" height="26" fill="{RED if i % 3 else WHITE}" style="animation-delay:-{(i * 37 % 90) / 50:.2f}s;animation-duration:{0.55 + (i * 53 % 40) / 100:.2f}s"/>'
+        else:
+            sword = f'<path fill="{WHITE}" stroke="{BLACK}" stroke-width="3" d="M-6 24V-62L0-76 6-62V24Z"/><path stroke="{BLACK}" stroke-width="2" d="M0 20V-62"/><path fill="{BLACK}" stroke="{WHITE}" stroke-width="3" d="M-20 24H20V33H-20ZM-5 33H5V58H-5Z"/><circle cy="62" r="6" fill="{WHITE}"/>'
+            b += f'<g transform="translate(84 104)"><circle cy="-6" r="62" fill="{BLACK}"/><g transform="rotate(38) scale(.88)">{sword}</g><g transform="rotate(-38) scale(.88)">{sword}</g></g>'
+            b += text("Open on Steam", 182, 166, 24, GREY)
+        w = F["Anton"].width(label, 24)
+        b += poly([(178, 26), (202 + w, 23), (198 + w, 56), (174, 59)], RED if file == "song" else WHITE) + text(label, 188, 51, 24, WHITE if file == "song" else BLACK, "Anton")
+        b += text(title, 180, 99, min(38, 38 * 222 / F["Anton"].width(title, 38)), WHITE, "Anton") + text(fit(by, 25, 224), 181, 128, 25, GREY)
+        save(f"now-{file}", 436, 208, b, f"{label.title()}: {title}, {by}", spin if file == "song" else "")
+
+
 ICONS = {
     "cup": f'<path fill="{WHITE}" d="M-44-14H30V14Q30 44 0 44H-14Q-44 44-44 14Z"/><path fill="none" stroke="{WHITE}" stroke-width="10" d="M30-4H42Q54-4 54 8T42 20H28"/><path fill="none" stroke="{RED}" stroke-width="8" stroke-linecap="round" d="M-26-28q-8-10 0-18t0-18M-6-28q-8-10 0-18t0-18M14-28q-8-10 0-18t0-18"/>',
     "mail": f'<path fill="{WHITE}" d="M-54-34H54V38H-54Z"/><path fill="none" stroke="{BLACK}" stroke-width="7" d="M-52-30 0 12 52-30"/>' + poly(star(0, 14, 20), RED),
@@ -414,9 +494,12 @@ if __name__ == "__main__":
     heading("h-github", "GITHUB", "each building is a month of contributions")
     heading("h-building", "NOW BUILDING")
     heading("h-projects", "PROJECTS")
+    heading("h-into", "CURRENTLY INTO")
     heading("h-tools", "TOOLS")
     heading("h-contact", "CONTACT")
     status()
+    play()
+    currently()
     tools()
     print("now building:", ", ".join(building(repos)))
     city(months, homes)
