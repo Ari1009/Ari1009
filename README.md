@@ -23,11 +23,11 @@
 
 <p align="center">
   <a href="https://caffeinosinecoffee.in"><img src="persona/card-caffeinosine.svg" width="270" alt="Caffeinosine: a coffee brand's online shop, built alone for a client"></a>
+  <a href="https://github.com/Ari1009/rowlaw"><img src="persona/card-rowlaw.svg" width="270" alt="rowlaw: learns the rules in your Postgres data and stops AI agents from breaking them"></a>
   <a href="https://github.com/Ari1009/LexiSort"><img src="persona/card-lexisort.svg" width="270" alt="LexiSort: an inbox that reads itself"></a>
   <a href="https://github.com/Ari1009/CourseFlow"><img src="persona/card-courseflow.svg" width="270" alt="CourseFlow: learn anything, the course adapts to your answers"></a>
   <a href="https://github.com/Ari1009/Frontdesk"><img src="persona/card-frontdesk.svg" width="270" alt="Frontdesk: an AI that picks up the phone and asks a person when unsure"></a>
   <a href="https://sumistration.vercel.app"><img src="persona/card-sumistration.svg" width="270" alt="Sumistration: my drawings, as a manga"></a>
-  <a href="https://github.com/Ari1009/Gitit"><img src="persona/card-gitit.svg" width="270" alt="Gitit: finds GitHub issues to fix"></a>
 </p>
 
 <a href="https://ari1009.vercel.app/game"><img src="persona/play.svg" width="100%" alt="Play the game: my story as a side-scroller. A pixel version of me runs in, hops into a car and drives off."></a>

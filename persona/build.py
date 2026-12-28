@@ -258,6 +258,7 @@ def tools():
 # What a project is, when GitHub's own description is missing.
 ABOUT = {
     "PortfolioAri09": ("Portfolio", "A pixel tower you explore by lift"),
+    "rowlaw": ("rowlaw", "Stops AI agents from breaking your data"),
     "Frontdesk": ("Frontdesk", "An AI receptionist that asks a person when unsure"),
     "Sumistration": ("Sumistration", "My drawings, laid out like a manga"),
     "LexiSort": ("LexiSort", "An AI inbox you can search by meaning"),
@@ -375,17 +376,17 @@ ICONS = {
     "book": f'<path fill="{WHITE}" d="M-56-34Q-26-46 0-28 26-46 56-34V38Q26 26 0 44-26 26-56 38Z"/><path stroke="{BLACK}" stroke-width="6" d="M0-28V42"/><path stroke="{RED}" stroke-width="6" d="M-42-14-16-8M-42 4-16 10M42-14 16-8M42 4 16 10"/>',
     "phone": f'<g transform="rotate(-14)"><path fill="{WHITE}" d="M-60-10Q-60-40 0-40T60-10V6H28V-10Q0-18-28-10V6H-60Z"/><path fill="{WHITE}" d="M-34 46 -22 4H22L34 46Z"/></g>' + poly(star(0, 26, 17), RED),
     "brush": f'<g transform="rotate(38)"><path fill="{WHITE}" d="M-9-66H9L13 6H-13Z"/><path fill="{GREY}" d="M-15 6H15V18H-15Z"/><path fill="{RED}" d="M-15 18H15Q18 44 0 66-18 44-15 18Z"/></g>',
-    "lens": f'<circle cx="-8" cy="-8" r="34" fill="none" stroke="{WHITE}" stroke-width="13"/><path stroke="{WHITE}" stroke-width="17" stroke-linecap="round" d="M20 20 46 46"/>' + poly(star(-8, -7, 19), RED),
+    "scales": f'<path fill="none" stroke="{WHITE}" stroke-width="9" stroke-linecap="round" d="M0-52V44M-46-34 46-46"/><path fill="none" stroke="{GREY}" stroke-width="4" d="M-46-34-64 8M-46-34-28 8M46-46 28-4M46-46 64-4"/><path fill="{WHITE}" d="M-70 6H-22Q-26 30-46 30T-70 6ZM22-6H70Q66 18 46 18T22-6ZM-30 42H30V54H-30Z"/>' + poly(star(0, -52, 17), RED),
 }
 
-# The arcana follow the game: the coffee shop owner, the hacker, the teacher, the one who passes on requests, the artist.
+# The arcana follow the game: the coffee shop owner, the hacker, the teacher, the one who passes on requests, the artist. Justice is the one with the rules.
 CARDS = [
     ("caffeinosine", "V", "Hierophant", "cup", "Caffeinosine", "A coffee brand's online shop", "Built alone, for a client"),
+    ("rowlaw", "VIII", "Justice", "scales", "rowlaw", "Guards your database from AI", "Learns the rules, then holds them"),
     ("lexisort", "IX", "Hermit", "mail", "LexiSort", "An inbox that reads itself", "AI summaries, search by meaning"),
     ("courseflow", "XIV", "Temperance", "book", "CourseFlow", "Learn anything", "The course adapts to your answers"),
     ("frontdesk", "XVIII", "Moon", "phone", "Frontdesk", "An AI that picks up the phone", "Asks a person when unsure"),
     ("sumistration", "IV", "Emperor", "brush", "Sumistration", "My drawings, as a manga", "With a pen that leaves ink"),
-    ("gitit", "XVII", "Star", "lens", "Gitit", "Finds GitHub issues to fix", "For your first pull request"),
 ]
 
 
