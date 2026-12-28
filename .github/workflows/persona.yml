@@ -1,0 +1,30 @@
+name: Redraw the profile
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install fonttools==4.69.1
+      - run: python persona/build.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Save the new pictures, if any changed
+        run: |
+          git add persona
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Redraw the contribution city"
+          git push
