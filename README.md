@@ -30,6 +30,17 @@
   <a href="https://github.com/Ari1009/Gitit"><img src="persona/card-gitit.svg" width="270" alt="Gitit: finds GitHub issues to fix"></a>
 </p>
 
+<a href="https://ari1009.vercel.app/game"><img src="persona/play.svg" width="100%" alt="Play the game: my story as a side-scroller. A pixel version of me runs in, hops into a car and drives off."></a>
+
+<br><br>
+
+<img src="persona/h-into.svg" width="100%" alt="Currently into">
+
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=ZNGqBDRJgvo"><img src="persona/now-song.svg" width="415" alt="Now playing: Last Surprise by Lyn, from Persona 5. Click to listen on YouTube."></a>
+  <a href="https://store.steampowered.com/app/4115450/Phantom_Blade_Zero/"><img src="persona/now-game.svg" width="415" alt="Game: Phantom Blade Zero by S-GAME. Click to open it on Steam."></a>
+</p>
+
 <img src="persona/h-tools.svg" width="100%" alt="Tools">
 
 <img src="persona/tools.svg" width="100%" alt="Languages: Go, Python, TypeScript, JavaScript, SQL, C, C++, Dart, Bash. Backend: Gin, GORM, FastAPI, Node.js, REST APIs, webhooks, OAuth2. Data: PostgreSQL, PostGIS, Redis, MongoDB, SQLite, Elasticsearch, Qdrant. Cloud: AWS, Google Cloud, Docker, Linux, Nginx, GitHub Actions. Frontend: React, Next.js, Tailwind CSS, Flutter. AI: LLM pipelines, embeddings, semantic search, voice agents, LiveKit, Ollama, TensorFlow, scikit-learn.">
