@@ -474,7 +474,9 @@ def city(months, homes):
     b += f'<rect y="{ground}" width="900" height="{h - ground}" fill="{BLACK}"/><rect y="{ground}" width="900" height="4" fill="{WHITE}"/>'
     for i, (y, m, _) in enumerate(months):
         if m == 1:
-            b += f'<rect x="{24 + i * step:.1f}" y="{ground}" width="3" height="16" fill="{WHITE}"/>' + text(str(y), 32 + i * step, ground + 28, 25, WHITE, "Anton")
+            # Centred under its mark, so a year that has just begun still fits at the right edge.
+            mark, half = 24 + i * step, F["Anton"].width(str(y), 25) / 2
+            b += f'<rect x="{mark:.1f}" y="{ground}" width="3" height="12" fill="{WHITE}"/>' + text(str(y), min(max(mark + 1.5, half + 10), 890 - half), ground + 39, 25, WHITE, "Anton", "middle")
     names, x = "", 24
     b += text("Merged into", x, h - 34, 27, RED, "BodyI")
     x += F["BodyI"].width("Merged into", 27) + 16
